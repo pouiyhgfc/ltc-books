@@ -1,0 +1,25 @@
+# Techniek: LTC Books
+
+Kotlin en Jetpack Compose. De app is Engels, code en uitleg zijn Nederlands.
+
+## Opbouw
+- `app/`: de app zelf, pakket en app-id `nl.ltc.boeken`. Die id nooit veranderen, anders is het voor Android een andere app.
+- `deel/`: kleuren, letters, knoppen, mappenkeuze, toegang, prullenbak en leesgeheugen. Dezelfde map staat ook in de andere LTC-apps (ltc-video, ltc-music, ltc-pdf, ltc-signature, ltc-books). Verbeter je hier iets algemeens, zet het dan ook daar.
+
+## Bouwen
+JDK 21 en `ANDROID_HOME` met `platforms;android-37.0` en `build-tools;36.0.0`.
+- `./gradlew testDebugUnitTest` voor de tests, `./gradlew :app:assembleRelease` voor de app.
+- `-Pproef` bouwt ook voor een nagebootste telefoon (x86_64).
+- Nieuwe versie: `versionCode` en `versionName` in `app/build.gradle.kts` ophogen.
+
+## Ondertekenen
+De sleutel staat nooit in de repo. Alleen met deze sleutel gaat een nieuwe versie over de oude heen.
+- `LTC_SLEUTEL`: het volledige pad naar het sleutelbestand (`.p12`).
+- `LTC_SLEUTEL_WACHTWOORD`: het wachtwoord.
+Zonder `LTC_SLEUTEL` wordt de standaardsleutel van Android gebruikt, alleen om te proberen.
+Controle: `apksigner verify --print-certs app-release.apk`; de SHA-256 van het certificaat begint met `b83e300d`.
+
+## Om te weten
+- **Nog niet gezien:** de leesbladzijde. De WebView van Android crasht op de nagebootste telefoon zonder KVM, ook bij een lege pagina. Eerst op de echte telefoon kijken.
+- Readium toont het boek in een fragment, daarom is `LeesActivity` een `FragmentActivity`. Die mag Android niet zelf terugzetten; de plek komt uit het eigen geheugen.
+- Voorlezen kan later met de TTS-onderdelen van Readium.
