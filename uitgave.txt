@@ -1,0 +1,7 @@
+naam=LTC Books
+app=nl.ltc.boeken
+versie=1.2
+code=3
+bestand=LTC-Books.apk
+sleutel=b83e300df93ad2c75612c1d386f2120ccc93b3b8dd766eb884370d81065ec544
+commit=70b71b7b4f922166618a83fed70bae0abde33ec4
