@@ -10,7 +10,7 @@ A simple e-book reader for EPUB files.
 - Free, no ads, no account
 - Tells you when there's a new version
 
-**Early version:** the reading page has not been tested on a phone yet.
+**Early version:** tested on an emulator, not much on real phones yet.
 
 ## Install
 

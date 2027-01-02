@@ -35,6 +35,6 @@ Code in `deel/`: `Uitgave.kt` (lezen van `update.txt`), `Updates.kt` (kijken, do
 - `hulp/update_proef.py` speelt alles na: geen update, kapotte download, andere sleutel, later, en echt bijwerken.
 
 ## Om te weten
-- **Nog niet gezien:** de leesbladzijde. De WebView van Android crasht op de nagebootste telefoon zonder KVM, ook bij een lege pagina. Eerst op de echte telefoon kijken.
+- Een boek mag niets van internet laden (`zonderInternet` in `LeesActivity`). `hulp/boek_proef.py` opent een boek op de proeftelefoon en kijkt of dat klopt.
 - Readium toont het boek in een fragment, daarom is `LeesActivity` een `FragmentActivity`. Die mag Android niet zelf terugzetten; de plek komt uit het eigen geheugen.
 - Voorlezen kan later met de TTS-onderdelen van Readium.

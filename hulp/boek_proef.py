@@ -32,6 +32,10 @@ def maak(pad):
 def main():
     p.BEELD.mkdir(exist_ok=True)
     threading.Thread(target=luister, daemon=True).start()
+    p.sh("echo | nc -w 2 10.0.2.2 8443", ok=False)
+    time.sleep(2)
+    p.zeg(bool(bezoek), "de proef merkt een verbinding echt op")
+    bezoek.clear()
     boek = Path("Proefboek.epub")
     maak(boek)
     p.adb("push", str(boek), "/sdcard/Download/Proefboek.epub")

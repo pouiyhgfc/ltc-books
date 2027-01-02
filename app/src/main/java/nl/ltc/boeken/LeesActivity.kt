@@ -4,6 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
+import android.webkit.WebView
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -46,8 +49,10 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentContainerView
+import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -83,6 +88,12 @@ import org.readium.r2.shared.publication.services.locateProgression
 import org.readium.r2.shared.util.AbsoluteUrl
 import nl.ltc.deel.R as Deel
 
+/** De app mag op internet voor updates, een boek niet: geen plaatjes van buiten die verraden dat je leest. */
+private fun View.zonderInternet() {
+    if (this is WebView) settings.blockNetworkLoads = true
+    if (this is ViewGroup) for (i in 0 until childCount) getChildAt(i).zonderInternet()
+}
+
 /** Laat één boek zien: uit LTC Boeken zelf, of uit een andere app via Openen met. */
 @OptIn(ExperimentalReadiumApi::class)
 class LeesActivity : FragmentActivity() {
@@ -100,6 +111,12 @@ class LeesActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // het boekvlak kan pas weer bestaan als het boek open is, dus Android mag het niet zelf terugzetten; de plek staat in het geheugen
         super.onCreate(null)
+        supportFragmentManager.registerFragmentLifecycleCallbacks(
+            object : FragmentManager.FragmentLifecycleCallbacks() {
+                override fun onFragmentViewCreated(fm: FragmentManager, f: Fragment, v: View, savedInstanceState: Bundle?) = v.zonderInternet()
+            },
+            true,
+        )
         val uri = intent.document() ?: return finish()
         lifecycleScope.launch {
             val (document, uit) = withContext(Dispatchers.IO) { leesDocument(uri) to openBoek(uri) }

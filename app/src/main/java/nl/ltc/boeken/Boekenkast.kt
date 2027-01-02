@@ -25,7 +25,7 @@ sealed interface Geopend {
     data object Kapot : Geopend
 }
 
-/** Opent een e-book met Readium. De app heeft geen internet; de http-onderdelen zijn er alleen omdat Readium ze verwacht. */
+/** Opent een e-book met Readium. Een boek mag niets van internet halen (zie LeesActivity); de http-onderdelen zijn er alleen omdat Readium ze verwacht. */
 suspend fun Context.openBoek(uri: Uri): Geopend {
     val http = DefaultHttpClient()
     val halen = AssetRetriever(contentResolver, http)
