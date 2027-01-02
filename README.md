@@ -2,7 +2,7 @@
 
 A simple e-book reader for EPUB files.
 
-[<img src="docs/download.svg" alt="Download LTC Books" width="360">](https://github.com/pouiyhgfc/ltc-books/raw/download/LTC-Books.apk)
+[<img src="docs/download.svg" alt="Download LTC Books" width="360">](https://github.com/pouiyhgfc/ltc-books/releases/latest/download/LTC-Books.apk)
 
 - All your books in one place, with covers
 - Continues where you stopped
