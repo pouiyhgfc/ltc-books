@@ -51,6 +51,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import nl.ltc.deel.ALLE_BESTANDEN
+import nl.ltc.deel.UpdateRegel
 import nl.ltc.deel.Balk
 import nl.ltc.deel.Document
 import nl.ltc.deel.Knop
@@ -84,7 +85,7 @@ class MainActivity : LtcActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         toonLtc {
-            MetAlleBestanden("LTC Books", "Android only shows e-books to apps with access to all files. Turn that on in the next screen and go back. Nothing is sent to the internet.") { Boekenplank() }
+            MetAlleBestanden("LTC Books", "Android only shows e-books to apps with access to all files. Turn that on in the next screen and go back. Your books never leave your phone.") { Boekenplank() }
         }
     }
 }
@@ -142,8 +143,9 @@ private fun Boekenplank(model: BoekenModel = viewModel()) {
             if (zoekt != null) ZoekKop(zoekt.orEmpty(), "Search by title or author", { zoekt = it }, { zoekt = null })
             else Kop("Books") {
                 Knop(Deel.drawable.ic_zoeken, "Search", { zoekt = "" })
-                Knop(Deel.drawable.ic_map, "Choose folders", { mappenOpen = true })
+                Knop(Deel.drawable.ic_instellingen, "Settings", { mappenOpen = true })
             }
+            UpdateRegel()
             when {
                 alles == null -> Unit
                 zichtbaar.isEmpty() -> Leeg("No books yet", "Put an e-book (epub) in Downloads and it shows up here.", if (alles.isNullOrEmpty()) null else "Choose folders") { mappenOpen = true }

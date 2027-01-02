@@ -7,7 +7,8 @@ A simple e-book reader for EPUB files.
 - All your books in one place, with covers
 - Continues where you stopped
 - Choose text size, font and light, sepia or dark
-- Free, no ads, no internet
+- Free, no ads, no account
+- Tells you when there's a new version
 
 **Early version:** the reading page has not been tested on a phone yet.
 
