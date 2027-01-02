@@ -1,5 +1,7 @@
 # LTC Books
 
+[<img src="docs/download.svg" alt="Download LTC Books" width="360">](https://github.com/pouiyhgfc/ltc-books/raw/download/LTC-Books.apk)
+
 A simple e-book reader for EPUB files on your phone.
 
 > **Early version.** The book list has been tested. The reading page itself has not: the test phone on the computer couldn't show it. If a book stays blank or the app closes, please report it.
@@ -14,7 +16,7 @@ A simple e-book reader for EPUB files on your phone.
 
 ## Install
 
-1. On your phone, open [Releases](https://github.com/pouiyhgfc/ltc-books/releases) and download the `.apk` file.
+1. On your phone, tap the **Download** button above, or [this link](https://github.com/pouiyhgfc/ltc-books/raw/download/LTC-Books.apk). Your browser may warn about `.apk` files: choose to download anyway.
 2. Open the file. Android asks once whether your browser may install apps: allow it, go back and tap **Install**.
 3. Open LTC Books. Tap **Allow access**, see below.
 
@@ -42,7 +44,7 @@ You need JDK 21 and the Android SDK (platform 37).
 ./gradlew testDebugUnitTest :app:assembleRelease
 ```
 
-The app ends up in `app/build/outputs/apk/release/`. Without the signing key you get a test version, signed with Android's own debug key. Android won't install that over a version from Releases: remove that one first, which also removes its settings and your place in each book.
+The app ends up in `app/build/outputs/apk/release/`. Without the signing key you get a test version, signed with Android's own debug key. Android won't install that over the version from the Download button: remove that one first, which also removes its settings and your place in each book.
 
 Notes on how it's built (in Dutch): [docs/techniek.md](docs/techniek.md).
 
