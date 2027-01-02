@@ -38,6 +38,7 @@ def main():
     p.sh("content call --uri content://media --method scan_volume --arg external_primary", ok=False)
     p.start()
     p.tik("Proefboek", seconden=60)
+    p.tik("Got it", seconden=60)  # uitleg van Android over het volledige scherm
     p.wacht("Deze zin staat in het proefboek.*", seconden=60)
     time.sleep(6)
     p.foto("boek")
