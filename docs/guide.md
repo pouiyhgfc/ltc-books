@@ -42,7 +42,7 @@ The first time, Android asks whether LTC Books may install apps. Allow it, go ba
 
 ## Privacy
 
-The app uses the internet for one thing: looking on GitHub for a new version, at most once a day, and downloading it if you tap **Update**. Nothing about you or your books is sent. As with any website, GitHub does see your IP address. You can turn it off in **Settings**. Pictures or other content that a book wants to load from the internet are blocked. No account, no ads, no tracking. A link in a book opens in your browser. If you have Android's own backup turned on, that backup also holds what this app remembers, such as your settings, what you opened and where you stopped.
+The app uses the internet for one thing: looking on GitHub for a new version, at most once a day, and downloading it if you tap **Update**. Nothing about you or your books is sent. As with any website, GitHub does see your IP address. You can turn it off in **Settings**. Pictures and other files that a book wants to load from the internet are blocked. No account, no ads, no tracking. A link in a book opens in your browser. If you have Android's own backup turned on, that backup also holds what this app remembers, such as your settings, what you opened and where you stopped.
 
 ## Build it yourself
 
